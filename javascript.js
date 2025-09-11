@@ -72,8 +72,14 @@ function playGame(){
         let round = playRound(getPlayerChoice(), getComputerChoice(),playerScore,computerScore);
         playerScore = round.playerScore;
         computerScore = round.computerScore;
-        console.log("Player score: " + playerScore);
-        console.log("Computer score: " + computerScore);
+        console.log("Player Score: " + playerScore);
+        console.log("Computer Score: " + computerScore);
+    }
+    if(playerScore > computerScore){
+        console.log("YOU WIN!!")
+    }
+    else{
+        console.log("You Lost :(");
     }
     
 }
