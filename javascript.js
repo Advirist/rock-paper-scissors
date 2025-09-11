@@ -40,42 +40,42 @@ function playRound(userChoice, computerChoice, playerScore, computerScore){
     else if(userChoice[0] === "R" && computerChoice[0] === "S"){
         console.log("You Win! " + userChoice + " Beats " + computerChoice);
         playerScore++;
-        return playerScore;
     } 
     else if(userChoice[0] === "P" && computerChoice[0] === "R"){
         console.log("You Win! " + userChoice + " Beats " + computerChoice);   
         playerScore++;
-        return playerScore;
     }
     else if(userChoice[0] === "S" && computerChoice[0] === "P"){
         console.log("You Win! " + userChoice + " Beats " + computerChoice);
         playerScore++;
-        return playerScore;
     }
     else if(userChoice[0] === "R" && computerChoice[0] === "P"){
         console.log("You Lose! " + computerChoice + " Beats " + userChoice);
         computerScore++;
-        return computerScore;
     }
     else if(userChoice[0] === "P" && computerChoice[0] === "S"){
         console.log("You Lose! " + computerChoice + " Beats " + userChoice);
         computerScore++;
-        return computerScore;
     }
     else if(userChoice[0] === "S" && computerChoice[0] === "R"){
         console.log("You Lose! " + computerChoice + " Beats " + userChoice);
         computerScore++;
-        return computerScore;
     }
-    
+    return {playerScore: playerScore, computerScore: computerScore};
 }
 
 function playGame(){
     let playerScore = 0;
     let computerScore = 0;
 
-    while(playerScore < 5 || computerScore < 5){
-        getComputerChoice();
-        getHumanChoice();
+    while(playerScore < 5 && computerScore < 5){
+        let round = playRound(getPlayerChoice(), getComputerChoice(),playerScore,computerScore);
+        playerScore = round.playerScore;
+        computerScore = round.computerScore;
+        console.log("Player score: " + playerScore);
+        console.log("Computer score: " + computerScore);
     }
+    
 }
+
+playGame();
