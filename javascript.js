@@ -10,29 +10,72 @@ function getComputerChoice(){
     else if(rPS === 2){
         computerChoice = "Rock";
     }
+    return computerChoice;
 }
 
-function getHumanChoice(){
+function getPlayerChoice(){
     let userChoice;
     while(userChoice === undefined ){
-        let userNumChoice = prompt("Enter 1 for rock, 2 for paper, and 3 for scissors"); 
-        if(userNumChoice === "1"){
+        let userNumChoice = prompt("Enter rock, paper, or scissors"); 
+        if(userNumChoice.toLowerCase() === "rock"){
             userChoice = "Rock";
         }
-        else if(userNumChoice === "2"){
+        else if(userNumChoice.toLowerCase() === "paper"){
             userChoice = "Paper";
         }
-        else if(userNumChoice === "3"){
+        else if(userNumChoice.toLowerCase() === "scissors"){
             userChoice = "Scissors";
         }
         else{
             userNumChoice = undefined;
         }
     }
+    return userChoice;
 }
 
-function playRPS(){
+function playRound(userChoice, computerChoice, playerScore, computerScore){
+    if(userChoice === computerChoice){
+        console.log("Its A Tie! You Both Pulled " + userChoice);
+    }
+    else if(userChoice[0] === "R" && computerChoice[0] === "S"){
+        console.log("You Win! " + userChoice + " Beats " + computerChoice);
+        playerScore++;
+        return playerScore;
+    } 
+    else if(userChoice[0] === "P" && computerChoice[0] === "R"){
+        console.log("You Win! " + userChoice + " Beats " + computerChoice);   
+        playerScore++;
+        return playerScore;
+    }
+    else if(userChoice[0] === "S" && computerChoice[0] === "P"){
+        console.log("You Win! " + userChoice + " Beats " + computerChoice);
+        playerScore++;
+        return playerScore;
+    }
+    else if(userChoice[0] === "R" && computerChoice[0] === "P"){
+        console.log("You Lose! " + computerChoice + " Beats " + userChoice);
+        computerScore++;
+        return computerScore;
+    }
+    else if(userChoice[0] === "P" && computerChoice[0] === "S"){
+        console.log("You Lose! " + computerChoice + " Beats " + userChoice);
+        computerScore++;
+        return computerScore;
+    }
+    else if(userChoice[0] === "S" && computerChoice[0] === "R"){
+        console.log("You Lose! " + computerChoice + " Beats " + userChoice);
+        computerScore++;
+        return computerScore;
+    }
+    
+}
+
+function playGame(){
     let playerScore = 0;
     let computerScore = 0;
-}
 
+    while(playerScore < 5 || computerScore < 5){
+        getComputerChoice();
+        getHumanChoice();
+    }
+}
